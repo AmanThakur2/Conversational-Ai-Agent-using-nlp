@@ -2,21 +2,23 @@
 # ------------------------------------------------------------------------------------ # 
 from transformers import pipeline, AutoTokenizer, AutoModelForSequenceClassification
 
-def Load_Roberta_Base_Emotion_classification_model(model_path = "models/RobertaBase_Emotion_classifier"):
+def Load_Roberta_Base_Emotion_classification_model(model_path="/Users/amanthakur/Documents/WORK/Major_Project/models/RobertaBase_Emotion_classifier"):
     try:
         tokenizer = AutoTokenizer.from_pretrained(model_path)
         model = AutoModelForSequenceClassification.from_pretrained(model_path)
         print("-----Model Successfully Loaded-----")
-    except:
+    except Exception as e:
         print("!!!!!Model Loading Failed!!!!!")
+        print("Error details:", e)
+        return None   # ⬅️ don’t continue if failed
 
-    classifier = pipeline(
+    return pipeline(
         task="text-classification",
-        model= model,
-        tokenizer= tokenizer,
-        top_k = 1
+        model=model,
+        tokenizer=tokenizer,
+        top_k=1
     )
-    return classifier
+
 #                     This is fixed code for loading the model. 
 # ------------------------------------------------------------------------------------ # 
 
@@ -70,7 +72,7 @@ if __name__ == "__main__":
             print(f"\n Input : {t}\n Prediction : {r}")
 
 #Case 2 - User Input 
-'''
+
 while True:
     user_input = input("-- Enter what you feel and if you want to end the conversation, type 'end' :- \n")
     if user_input.lower() == "end" :
@@ -80,4 +82,3 @@ while True:
     
     user_input_result = input_classification(emotion_classifier,user_input)
     print(f"\nPrediction : {user_input_result[0]}")
-'''
