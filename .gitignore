@@ -11,7 +11,7 @@ venv/
 # Jupyter checkpoints
 .ipynb_checkpoints/
 
-# Ignore ALL models (entire folder)
+# Model folders
 models/
 
 # OS-specific files
