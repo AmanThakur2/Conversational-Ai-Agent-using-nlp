@@ -1,0 +1,21 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.env/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Ignore ALL models (entire folder)
+models/
+
+# OS-specific files
+.DS_Store
+
+# Logs
+*.log
