@@ -15,16 +15,16 @@ print(model_outputs[0])
 '''
 
 # Downloading RobertaBase_Emotion_classifier
-'''
+
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 model = AutoModelForSequenceClassification.from_pretrained("SamLowe/roberta-base-go_emotions")
 tokenizer = AutoTokenizer.from_pretrained("SamLowe/roberta-base-go_emotions")
 
-model.save_pretrained("models/roberta-go-emotions")
-tokenizer.save_pretrained("modelsroberta-go-emotions")
+model.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/RobertaBase_Emotion_classifier")
+tokenizer.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/RobertaBase_Emotion_classifier")
 
-'''
+
 
 ## Working code of Bert_Intent_classofier
 '''
@@ -51,3 +51,43 @@ tokenizer = AutoTokenizer.from_pretrained("yeniguno/bert-uncased-intent-classifi
 model.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models")
 tokenizer.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models")
 '''
+
+
+## Working code of reddit_suicide_flagger
+
+'''
+from transformers import AutoTokenizer, AutoModelForSequenceClassification, pipeline
+
+model_name = "vibhorag101/roberta-base-suicide-prediction-phr"
+
+# Load tokenizer
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+
+# Load model using safetensors
+model = AutoModelForSequenceClassification.from_pretrained(
+    model_name,
+    trust_remote_code=True,   # if the model uses custom code
+    use_safetensors=True      # this forces safetensors loading
+)
+
+# Create pipeline
+suicide_classifier = pipeline("text-classification", model=model, tokenizer=tokenizer)
+
+# Test sentence
+text = "I feel hopeless and don't want to live anymore."
+prediction = suicide_classifier(text)
+
+print(prediction)
+'''
+
+## Downloading reddit_suicide_flagger
+'''
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+model = AutoModelForSequenceClassification.from_pretrained("vibhorag101/roberta-base-suicide-prediction-phr")
+tokenizer = AutoTokenizer.from_pretrained("vibhorag101/roberta-base-suicide-prediction-phr")
+
+model.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/reddit_suicide_flagger")
+tokenizer.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/reddit_suicide_flagger")
+'''
+
