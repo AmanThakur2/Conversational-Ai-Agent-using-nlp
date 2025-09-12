@@ -16,7 +16,7 @@ def Load_Roberta_Base_Emotion_classification_model(model_path="/Users/amanthakur
         task="text-classification",
         model=model,
         tokenizer=tokenizer,
-        top_k=1
+        top_k=5
     )
 
 #                     This is fixed code for loading the model. 

@@ -1,0 +1,23 @@
+Reddit_suicide_flagger :- 
+    - It would be so much easier if I wasn't here. I don't see any other way out
+    - My mind is a prison, and I can't find the key. I just want it all to end
+    - I've already made my decision. There's no turning back now.
+
+    - My cat loves to chase the little red dot from the laser pointer
+    - I'm trying to figure out how to solve this difficult problem at work.
+    - The project deadline is approaching, so I need to focus on completing it
+
+Emotion Classifier :- 
+
+    - I just got accepted into my top-choice university! I'm so thrilled, I can barely stand still.
+    - I can't believe they did that again! I've had enough of this disrespectful behavior.
+    - I have a really bad feeling about this. The storm is getting closer, and the sky is a terrifying color
+    - The customer service was terrible, and they wouldn't help at all. It's so infuriating!
+
+Bert_intent_classification :-
+
+    - What's the weather going to be like in Seattle this weekend?
+    - I'd like to listen to the new album by The Strokes.
+    - Find a Thai restaurant near me and place an order for a pad thai.
+    - I need to book a flight to Paris for next Tuesday.
+    - Will it rain in Boston tomorrow?

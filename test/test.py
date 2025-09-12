@@ -15,7 +15,7 @@ print(model_outputs[0])
 '''
 
 # Downloading RobertaBase_Emotion_classifier
-
+'''
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 model = AutoModelForSequenceClassification.from_pretrained("SamLowe/roberta-base-go_emotions")
@@ -23,7 +23,7 @@ tokenizer = AutoTokenizer.from_pretrained("SamLowe/roberta-base-go_emotions")
 
 model.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/RobertaBase_Emotion_classifier")
 tokenizer.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/RobertaBase_Emotion_classifier")
-
+'''
 
 
 ## Working code of Bert_Intent_classofier
@@ -74,7 +74,7 @@ model = AutoModelForSequenceClassification.from_pretrained(
 suicide_classifier = pipeline("text-classification", model=model, tokenizer=tokenizer)
 
 # Test sentence
-text = "I feel hopeless and don't want to live anymore."
+text = "i am very depressed but i dont want to end my life but i dont know what to do?"
 prediction = suicide_classifier(text)
 
 print(prediction)
