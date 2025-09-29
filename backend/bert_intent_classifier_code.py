@@ -55,22 +55,19 @@ def input_classification(classifier, texts):
 if __name__ == "__main__":
     intent_clasifier = Load_bert_intent_classifier()
 
-    texts = ["Can you tell me the weather in New York?",
-             "Play some relaxing jazz music",
-             "I want to transfer money to my friend"
-    ]
+    texts = []
     ## ---- Enter multiple text here above --- ## 
 
 
 #Case 1 - Multiple Sentences
-
+'''
     batch_result = input_classification(intent_clasifier,texts)
     if isinstance(batch_result,str):
         print ("\nNo text for classification\n")
     else:
         for t,r in zip(texts,batch_result):
             print(f"\n Input : {t}\n Prediction : {r}\n")
-
+'''
 #Case 2 - User Input 
 
 while True:

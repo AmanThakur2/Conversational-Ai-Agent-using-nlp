@@ -91,3 +91,39 @@ model.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/red
 tokenizer.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/reddit_suicide_flagger")
 '''
 
+## Working code of BlenderBot - 90m
+'''
+from transformers import pipeline
+
+chatbot = pipeline("text2text-generation", model="facebook/blenderbot-90M", device=-1)
+
+reply = chatbot("Hello", max_length=50)
+print(reply[0]['generated_text'])
+
+'''
+
+## downloading BlenderBot - 90m
+'''
+from transformers import pipeline
+
+chatbot = pipeline("text2text-generation", model="facebook/blenderbot-90M")
+
+chatbot.model.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/BlenderBot_response")
+chatbot.tokenizer.save_pretrained("/Users/amanthakur/Documents/WORK/Major_Project/models/BlenderBot_response")
+
+'''
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+
+# Choose the BlenderBot model
+model_name = "facebook/blenderbot-90M"
+
+# Load model + tokenizer from Hugging Face
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
+
+# Save both locally
+local_path = "/Users/amanthakur/Documents/WORK/Major_Project/models/blenderbot_90M"
+tokenizer.save_pretrained(local_path)
+model.save_pretrained(local_path)
+
+print("Model and tokenizer saved locally!")
