@@ -5,3 +5,12 @@ huggingface-cli login - needed for terminal
 hugging face - git remote add origin https://huggingface.co/AmanThakur12/RobertaBase_Emotion_classifier
 
 git - git remote add origin https://github.com/AmanThakur2/Conversational-Ai-Agent-using-nlp
+
+
+Running :- 
+
+Bash backend/download_models.sh
+python backend/app.py
+python backend/Master_code.py 
+
+

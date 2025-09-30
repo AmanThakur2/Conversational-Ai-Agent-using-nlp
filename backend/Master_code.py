@@ -1,22 +1,39 @@
 # master_chat_simple.py
+import os
 from transformers import pipeline, AutoTokenizer, AutoModelForSequenceClassification
 
 # ------------------------ Load Models ------------------------ #
-def Load_bert_intent_classifier(model_path="/Users/amanthakur/Documents/WORK/Major_Project/models/Bert_intent_classifier"):
+def Load_bert_intent_classifier():
+
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    model_path = os.path.join(project_root, "models", "Bert_intent_classifier")
+
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForSequenceClassification.from_pretrained(model_path)
+
     print("\n-----Intent Model Loaded Successfully-----\n")
     return pipeline(task="text-classification", model=model, tokenizer=tokenizer)
 
-def Load_Roberta_Base_Emotion_classification_model(model_path="/Users/amanthakur/Documents/WORK/Major_Project/models/RobertaBase_Emotion_classifier"):
+def Load_Roberta_Base_Emotion_classification_model():
+
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    model_path = os.path.join(project_root, "models", "RobertaBase_Emotion_classifier")
+
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForSequenceClassification.from_pretrained(model_path)
+
     print("\n-----Emotion Model Loaded Successfully-----\n")
     return pipeline(task="text-classification", model=model, tokenizer=tokenizer)
 
-def Load_reddit_suicide_flagger(model_path="/Users/amanthakur/Documents/WORK/Major_Project/models/reddit_suicide_flagger"):
+def Load_reddit_suicide_flagger():
+    
+    
+    project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    model_path = os.path.join(project_root, "models", "reddit_suicide_flagger")
+    
     tokenizer = AutoTokenizer.from_pretrained(model_path)
     model = AutoModelForSequenceClassification.from_pretrained(model_path)
+
     print("\n-----Suicide Model Loaded Successfully-----\n")
     return pipeline(task="text-classification", model=model, tokenizer=tokenizer)
 
@@ -67,6 +84,7 @@ if __name__ == "__main__":
     while True:
         user_input = input("\nYou: ")
         if user_input.lower() == "end":
+            print("")
             break
         if not user_input.strip():
             print("\nNo text entered\n")
